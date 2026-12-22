@@ -49,6 +49,7 @@ class MainActivity : Activity() {
         button("Refazer") { ink.redo() }
         button("Apagar sel.") { ink.deleteSelected() }
         button("Cor") { ink.cycleColor() }
+        button("Papel") { ink.cyclePaper() }
         refresh()
 
         val root = LinearLayout(this).apply {

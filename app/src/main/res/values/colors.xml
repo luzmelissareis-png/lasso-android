@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pale_green">#DFF1BD</color>
+    <color name="pale_green_light">#E9FBC7</color>
+    <color name="white">#FFFFFF</color>
+    <color name="off_white">#F9F9F9</color>
+    <color name="cream">#F5EFDC</color>
+    <color name="beige">#EAE4D2</color>
+    <color name="gray_32">#323232</color>
+    <color name="gray_3c">#3C3C3C</color>
+    <color name="gray_41">#414141</color>
+    <color name="near_black">#191919</color>
+    <color name="slate">#566E75</color>
+    <color name="dark_brown">#3F2A18</color>
+</resources>

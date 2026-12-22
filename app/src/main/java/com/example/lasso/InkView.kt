@@ -35,9 +35,15 @@ class InkView(context: Context) : View(context) {
     private var changed = false
     private val minAreaFactor = 0.3f
 
-    private val palette = intArrayOf(Color.BLACK, Color.rgb(200, 40, 40), Color.rgb(30, 90, 220), Color.rgb(0, 140, 60))
-    private val paletteNames = arrayOf("preto", "vermelho", "azul", "verde")
+    private val palette = intArrayOf(Color.BLACK, Color.rgb(200, 40, 40), Color.rgb(30, 90, 220), Color.rgb(0, 140, 60),
+        context.getColor(R.color.slate), context.getColor(R.color.dark_brown))
+    private val paletteNames = arrayOf("preto", "vermelho", "azul", "verde", "ardósia", "marrom")
     private var colorIdx = 0
+
+    private val papers = intArrayOf(R.color.white, R.color.off_white, R.color.cream, R.color.beige,
+        R.color.pale_green, R.color.pale_green_light)
+    private val paperNames = arrayOf("branco", "gelo", "creme", "bege", "verde claro", "verde suave")
+    private var paperIdx = 0
 
     private val inkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
@@ -72,6 +78,12 @@ class InkView(context: Context) : View(context) {
             commit(); invalidate()
         }
         status("Cor: ${paletteNames[colorIdx]}")
+    }
+
+    fun cyclePaper() {
+        paperIdx = (paperIdx + 1) % papers.size
+        invalidate()
+        status("Papel: ${paperNames[paperIdx]}")
     }
 
     // ---- toque ----
@@ -187,7 +199,7 @@ class InkView(context: Context) : View(context) {
     // ---- desenho ----
 
     override fun onDraw(c: Canvas) {
-        c.drawColor(Color.WHITE)
+        c.drawColor(context.getColor(papers[paperIdx]))
         for (s in strokes) drawStroke(c, s)
         if (!hullPath.isEmpty) c.drawPath(hullPath, hullPaint)
         if (tool == Tool.LASSO && lassoPts.isNotEmpty() && selected.isEmpty()) c.drawPath(lassoPath, lassoPaint)
